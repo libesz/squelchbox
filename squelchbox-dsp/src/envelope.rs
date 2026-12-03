@@ -18,6 +18,7 @@
 
 /// Authentic TB-303 VEG: gate-driven with fixed shape.
 /// Attack (1 ms linear) → Hold at 1.0 → Release (8 ms flat + 8 ms linear).
+#[derive(Clone)]
 pub struct AmpEnv {
     sample_rate: f32,
     stage: AmpStage,
@@ -120,6 +121,7 @@ impl AmpEnv {
 /// configurable duration, with an adjustable steepness exponent. Output is
 /// in `[0, 1]` and is scaled by the Env Mod knob before being added to the
 /// base cutoff.
+#[derive(Clone)]
 pub struct FilterEnv {
     t: f32,
     dt: f32,
@@ -196,6 +198,7 @@ impl FilterEnv {
 /// not reset the LP, so successive accents arriving before the cap has
 /// fully discharged produce the famous build-up wobble at the LP output.
 /// Modulates amp + cutoff only (no resonance).
+#[derive(Clone)]
 pub struct AccentEnv {
     cap: f32,
     output: f32,

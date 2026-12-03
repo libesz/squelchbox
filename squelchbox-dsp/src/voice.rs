@@ -76,6 +76,7 @@ pub struct VoiceLiveParams {
 /// Depth is deliberately subtle: ~3 cents of pitch wobble and ~1% cutoff
 /// wobble at maximum, summed across both LFOs. You feel it, you don't
 /// hear it as vibrato.
+#[derive(Clone)]
 struct DriftBank {
     phase_a: f32,
     phase_b: f32,
@@ -123,6 +124,7 @@ impl Default for VoiceParams {
     }
 }
 
+#[derive(Clone)]
 pub struct Voice303 {
     saw: BlepSaw,
     square: BlepSquare,

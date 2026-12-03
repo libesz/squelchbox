@@ -59,6 +59,7 @@ const STAGE_BIAS: [f32; 4] = [0.05, -0.03, 0.04, -0.02];
 /// HPF cutoff for the DC blocker in the feedback path.
 const DC_HPF_HZ: f32 = 30.0;
 
+#[derive(Clone)]
 pub struct DiodeLadder4Pole {
     sr: f32,
     /// TPT coefficient for stages 2–4: g/(1+g) where g = tan(π·fc/sr).

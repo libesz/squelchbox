@@ -32,6 +32,7 @@ pub const HB_N: usize = 31;
 
 /// Halfband 2× oversampler state: one FIR per direction (upsample,
 /// downsample) because each path maintains an independent delay line.
+#[derive(Clone)]
 pub struct Halfband2x {
     taps: [f32; HB_N],
     up_buf: [f32; HB_N],

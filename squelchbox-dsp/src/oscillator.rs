@@ -26,6 +26,7 @@ fn poly_blep(t: f32, dt: f32) -> f32 {
 }
 
 /// Anti-aliased sawtooth. Bipolar output, unity amplitude.
+#[derive(Clone)]
 pub struct BlepSaw {
     phase: f32,
     sample_rate: f32,
@@ -65,6 +66,7 @@ impl BlepSaw {
 /// corrections are applied at the rising edge (phase=0) and the falling
 /// edge (phase=DUTY). The AC-coupling HPF in voice.rs adds the exponential
 /// droop that completes the authentic waveform shape.
+#[derive(Clone)]
 pub struct BlepSquare {
     phase: f32,
     sample_rate: f32,
