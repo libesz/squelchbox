@@ -3,10 +3,10 @@
 //! Assembles `BlepSaw`/`BlepSquare` → `DiodeLadder4Pole` (oversampled 2×)
 //! → `AmpEnv`/`FilterEnv`/`AccentEnv` into a per-sample render pipeline.
 
-use crate::dsp::envelope::{AccentEnv, AmpEnv, FilterEnv};
-use crate::dsp::filter_diode::DiodeLadder4Pole;
-use crate::dsp::oscillator::{BlepSaw, BlepSquare};
-use crate::dsp::oversampler::Halfband2x;
+use crate::envelope::{AccentEnv, AmpEnv, FilterEnv};
+use crate::filter_diode::DiodeLadder4Pole;
+use crate::oscillator::{BlepSaw, BlepSquare};
+use crate::oversampler::Halfband2x;
 
 /// Per-instance quality tier. Controls how aggressively the nonlinear
 /// filter block is oversampled. `Normal` is bypass (base rate), `High`
@@ -791,8 +791,8 @@ mod tests {
     /// Renders voice + FX for 2 seconds and checks for common issues.
     #[test]
     fn full_pipeline_diagnostic_44100() {
-        use crate::dsp::fx::fx_chain::{FxChain, FxParams};
-        use crate::dsp::fx::delay::SyncDiv;
+        use crate::fx::fx_chain::{FxChain, FxParams};
+        use crate::fx::delay::SyncDiv;
 
         let sr = 44_100.0;
         let mut voice = Voice303::new(sr);
@@ -821,7 +821,7 @@ mod tests {
             delay_enable: true,
             delay_feedback: 0.4,
             delay_mix: 0.3,
-            delay_mode: crate::dsp::fx::delay::DelayMode::Analog,
+            delay_mode: crate::fx::delay::DelayMode::Analog,
             reverb_enable: true,
             reverb_decay: 0.4,
             reverb_mix: 0.2,

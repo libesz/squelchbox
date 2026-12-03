@@ -1,0 +1,6 @@
+[package]
+name = "squelchbox-dsp"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "TB-303-style synth voice DSP (oscillator, diode-ladder filter, envelopes, FX) — no plugin-framework dependency"

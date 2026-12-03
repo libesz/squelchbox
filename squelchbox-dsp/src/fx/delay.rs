@@ -4,7 +4,7 @@
 //! from BPM + sync subdivision. Two modes: Clean (pristine repeats) and
 //! Analog (one-pole LP in the feedback path, each repeat loses HF).
 
-use crate::dsp::flush_denormal;
+use crate::flush_denormal;
 
 /// Maximum delay buffer: 2 seconds at 96 kHz.
 const MAX_DELAY_SAMPLES: usize = 192_000;

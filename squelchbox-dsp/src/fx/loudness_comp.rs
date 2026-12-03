@@ -2,7 +2,7 @@
 //! Always on — tames residual level swings while letting accent
 //! transients punch through (5 ms attack, 180 ms release).
 
-use crate::dsp::flush_denormal;
+use crate::flush_denormal;
 
 pub struct LoudnessComp {
     attack_coeff: f32,

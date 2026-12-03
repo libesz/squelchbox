@@ -5,7 +5,7 @@
 //! destroying the acid character. Single mode tuned for classic overdrive;
 //! structured so additional modes can slot in as enum variants.
 
-use crate::dsp::flush_denormal;
+use crate::flush_denormal;
 
 /// Drive knob at 1.0 maps to `1 + DRIVE_GAIN_RANGE`× input gain (~+24 dB).
 const DRIVE_GAIN_RANGE: f32 = 15.0;

@@ -216,7 +216,7 @@ impl DiodeLadder4Pole {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::dsp::oscillator::fundamental_power;
+    use crate::oscillator::fundamental_power;
 
     const SR: f32 = 48_000.0;
 

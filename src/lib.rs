@@ -10,7 +10,8 @@
 
 use nih_plug::prelude::*;
 
-mod dsp;
+use squelchbox_dsp as dsp;
+
 mod kbd;
 mod logging;
 mod midi_cc;

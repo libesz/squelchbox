@@ -3,7 +3,7 @@
 //! Always on, no user-facing parameters. Fast attack catches transients,
 //! moderate release avoids pumping. Prevents clipping from stacked FX gain.
 
-use nih_plug::util;
+use crate::{db_to_gain, gain_to_db};
 
 const CEILING_DB: f32 = -0.3;
 const ATTACK_MS: f32 = 0.1;
@@ -19,7 +19,7 @@ pub struct Limiter {
 impl Limiter {
     pub fn new(sample_rate: f32) -> Self {
         Self {
-            ceiling_lin: util::db_to_gain(CEILING_DB),
+            ceiling_lin: db_to_gain(CEILING_DB),
             env: 0.0,
             attack_coeff: Self::coeff(ATTACK_MS, sample_rate),
             release_coeff: Self::coeff(RELEASE_MS, sample_rate),
@@ -40,7 +40,7 @@ impl Limiter {
     pub fn process(&mut self, input: f32) -> f32 {
         let abs = input.abs();
         let over_db = if abs > self.ceiling_lin {
-            util::gain_to_db(abs) - CEILING_DB
+            gain_to_db(abs) - CEILING_DB
         } else {
             0.0
         };
@@ -60,7 +60,7 @@ impl Limiter {
         }
 
         // Apply gain reduction.
-        let reduction = util::db_to_gain(-self.env);
+        let reduction = db_to_gain(-self.env);
         input * reduction
     }
 
@@ -89,7 +89,7 @@ mod tests {
     #[test]
     fn loud_signal_is_limited() {
         let mut lim = Limiter::new(SR);
-        let ceiling_lin = util::db_to_gain(CEILING_DB);
+        let ceiling_lin = db_to_gain(CEILING_DB);
         // Feed a very loud signal for enough samples for the envelope to engage
         for _ in 0..4800 {
             lim.process(2.0);
@@ -109,7 +109,7 @@ mod tests {
     #[test]
     fn output_never_exceeds_ceiling_by_much() {
         let mut lim = Limiter::new(SR);
-        let ceiling_lin = util::db_to_gain(CEILING_DB);
+        let ceiling_lin = db_to_gain(CEILING_DB);
         let mut peak = 0.0f32;
         for _ in 0..48_000 {
             let out = lim.process(5.0);

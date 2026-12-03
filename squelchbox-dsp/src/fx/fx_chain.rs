@@ -245,7 +245,7 @@ mod tests {
             reverb_decay: 1.0,
             reverb_mix: 1.0,
         };
-        let ceiling = nih_plug::util::db_to_gain(-0.3);
+        let ceiling = crate::db_to_gain(-0.3);
         for _ in 0..100 {
             chain.process(1.0, &params);
         }

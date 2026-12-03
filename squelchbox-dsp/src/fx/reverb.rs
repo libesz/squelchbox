@@ -3,7 +3,7 @@
 //! Tuned for short, dense ambient room character. No cathedral tails.
 //! Comb delay lengths are mutually prime to avoid coloring.
 
-use crate::dsp::flush_denormal;
+use crate::flush_denormal;
 
 /// Comb filter delay lengths at 48 kHz. Mutually prime.
 const COMB_DELAYS_48K: [usize; 4] = [1117, 1188, 1277, 1356];
